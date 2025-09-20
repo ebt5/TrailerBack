@@ -3,6 +3,20 @@
 <head>
   <title>Trailer Backing Simulator</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
+  <style>
+    #resetButton {
+      font-size: 18px;
+      padding: 8px 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #resetButton:hover {
+      background-color: #45a049;
+    }
+  </style>
 </head>
 <body>
 <script>
@@ -29,7 +43,8 @@ function setup() {
   vehicle = new TrailerTruck(WIDTH / 2, HEIGHT / 2, 0, 0);
   // Create reset button
   resetButton = createButton('Reset');
-  resetButton.position(WIDTH - 80, 10);
+  resetButton.position(WIDTH - 90, 10);
+  resetButton.id('resetButton');
   resetButton.mousePressed(resetGame);
   // Define obstacles: two vertical barriers
   obstacles = [
@@ -284,20 +299,18 @@ function drawVehicle(vehicle) {
   let [trEndX, trEndY] = toScreen(trEnd[0], trEnd[1]);
   line(trStartX, trStartY, trEndX, trEndY);
 
-  // Display steering angle, debug info, and timer
-  textSize(20);
+  // Display timer
+  textSize(30);
+  textFont('Arial');
   fill(0);
   textAlign(LEFT, TOP);
-  text(`Steering Angle: ${vehicle.phi.toFixed(1)} degrees`, 10, 10);
-  let [frontX, frontY] = vehicle.frontAxleXY();
-  text(`Front Axle Y: ${frontY.toFixed(1)}`, 10, 35);
   if (hasWon || gameOver) {
-    text(`Time: ${finalTime.toFixed(1)} s`, 10, 60);
+    text(`Time: ${finalTime.toFixed(1)} s`, 10, 10);
   } else if (timerStarted) {
     let elapsedTime = (millis() - startTime) / 1000;
-    text(`Time: ${elapsedTime.toFixed(1)} s`, 10, 60);
+    text(`Time: ${elapsedTime.toFixed(1)} s`, 10, 10);
   } else {
-    text(`Time: 0.0 s`, 10, 60);
+    text(`Time: 0.0 s`, 10, 10);
   }
 }
 
